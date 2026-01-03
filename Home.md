@@ -75,6 +75,11 @@ With the groundwork out of the way, this is where to start:
 - **[Regular Maintenance](04-Regular-Maintenance)**  
   The regular care and feeding of your infrastructure.
 
+These four chapters form the essential reading to get started with gd-tools.
+The remaining documentation provides additional background and is primarily
+relevant for a deeper understanding of the concepts and design decisions behind
+the toolchain.
+
 ---
 
 ## Further reading
