@@ -34,7 +34,7 @@ bootstrap model.
 
 ---
 
-## What to read next
+## For a deep insight into the rationale behind gd-tools check out
 
 After installation, the following pages provide the conceptual foundation:
 
