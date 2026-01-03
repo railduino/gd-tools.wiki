@@ -66,7 +66,7 @@ works the way it does.
 
 gd-tools is opinionated and optimized around a well-defined reference setup:
 
-- **[Reference Environment: Hetzner](93-Reference-Environment:-Hetzner)**  
+- **[Reference Environment: Hetzner](93-Reference-Hetzner)**  
   Assumptions and integrations based on Hetzner Cloud Servers, Cloud DNS API,
   and Storage Box backups.
 
