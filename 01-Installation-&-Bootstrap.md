@@ -114,6 +114,22 @@ state handling are managed at the configuration and artifact level.
 
 ## Next steps
 
-- See **Design Goals** to understand the guiding principles behind gd-tools
-- Continue with **Core Concepts** to learn how configuration and state are modeled
-- Refer to **Workflow** for the typical setup → deploy → update lifecycle
+Continue with **[Your first production server](02-Your-first-production-server)**  
+to prepare the directory structure and working context for managing real
+production hosts with gd-tools.
+
+---
+
+## Deeper insights
+
+The following topics provide additional background and conceptual depth:
+
+- **Design Goals**  
+  The guiding principles and trade-offs behind gd-tools.
+
+- **Core Concepts**  
+  Dev vs Prod, generated artifacts, idempotency, and state modeling.
+
+- **Workflow**  
+  How setup, deploy, and update fit together over time.
+
