@@ -34,21 +34,25 @@ bootstrap model.
 
 ---
 
-## For a deep insight into the rationale behind gd-tools check out
+## Further reading
 
-After installation, the following pages provide the conceptual foundation:
+For deeper insight into the rationale and design philosophy behind gd-tools,
+the following pages provide additional context:
 
-- **Design Goals**  
+- **Design Goals**
   The guiding principles behind gd-tools and the trade-offs it makes.
 
-- **Non-Goals**  
+- **Non-Goals**
   What gd-tools explicitly does *not* try to solve.
 
-- **Core Concepts**  
+- **Core Concepts**
   Key ideas such as Dev vs Prod, generated artifacts, and idempotency.
 
 - **Workflow**  
   The typical lifecycle from setup to deployment and updates.
+
+These pages are not required to get started, but they explain *why* gd-tools
+works the way it does.
 
 ---
 
@@ -61,31 +65,6 @@ gd-tools is opinionated and optimized around a well-defined reference setup:
   backups.
 
 Other environments can be supported, but Hetzner serves as the primary baseline.
-
----
-
-## About this documentation
-
-This wiki is intended to be:
-
-- Explicit rather than exhaustive
-- Conceptual rather than procedural
-- Stable over time
-
-Details that change frequently are kept out of the documentation where possible.
-The focus is on explaining *why* things work the way they do, not just *how*.
-
----
-
-## Scope
-
-This documentation covers:
-
-- Architecture and design decisions
-- Concepts and workflows
-- Supported environments and assumptions
-
-It does not aim to be a step-by-step tutorial for every possible setup.
 
 ---
 
