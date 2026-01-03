@@ -28,9 +28,18 @@ If the name feels slightly understated, that is by design.
 
 ## Start here
 
-➡️ **[Installation & Bootstrap](01-Installation-&-Bootstrap)**  
-Install gd-tools on your development workstation and understand the basic
-bootstrap model.
+- **[Installation & Bootstrap](01-Installation-&-Bootstrap)**  
+  Install gd-tools on your development workstation and
+  understand the basic bootstrap model.
+
+- **[Your first server](02-Whatever)**  
+   
+
+- **[Typical Workflow](03-Typical-Workflow)**  
+  The typical lifecycle from setup to deployment.
+
+- **[Regular Maintenance](04-Regular-Maintenance)**
+  The regular care and feeding of your infrastructure.
 
 ---
 
@@ -47,12 +56,6 @@ the following pages provide additional context:
 
 - **[Core Concepts](91-Core-Concepts)**
   Key ideas such as Dev vs Prod, generated artifacts, and idempotency.
-
-- **[Typical Workflow](03-Typical-Workflow)**  
-  The typical lifecycle from setup to deployment.
-
-- **[Regular Maintenance](04-Regular-Maintenance)**
-  The regular care and feeding of your infrastructure.
 
 These pages are not required to get started, but they explain *why* gd-tools
 works the way it does.
