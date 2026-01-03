@@ -32,8 +32,8 @@ If the name feels slightly understated, that is by design.
   Install gd-tools on your development workstation and
   understand the basic bootstrap model.
 
-- **[Your first server](02-Whatever)**  
-   
+- **[Your first production server](02-Your-first-production-server)**  
+   How to start provisioning a real server.
 
 - **[Typical Workflow](03-Typical-Workflow)**  
   The typical lifecycle from setup to deployment.
