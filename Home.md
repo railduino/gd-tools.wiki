@@ -101,7 +101,8 @@ works the way it does.
 gd-tools is opinionated and optimized around a well-defined reference setup:
 
 - **[Reference Environment: Hetzner](93-Reference-Hetzner)**  
-  Assumptions and integrations based on Hetzner Cloud Servers, Cloud DNS API,
+  Assumptions and integrations based on Hetzner Cloud Servers,
+  with Hetzner Volumes as scalable on-line storage, Cloud DNS API,
   and Storage Box backups.
 
 Other environments can be supported, but Hetzner serves as the primary baseline.
