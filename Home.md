@@ -45,11 +45,14 @@ the following pages provide additional context:
 - **[Non-Goals](91-Non-Goals)**
   What gd-tools explicitly does *not* try to solve.
 
-- **Core Concepts**
+- **[Core Concepts](91-Core-Concepts)**
   Key ideas such as Dev vs Prod, generated artifacts, and idempotency.
 
-- **Workflow**  
-  The typical lifecycle from setup to deployment and updates.
+- **[Typical Workflow](03-Typical-Workflow)**  
+  The typical lifecycle from setup to deployment.
+
+- **[Regular Maintenance](04-Regular-Maintenance)**
+  The regular care and feeding of your infrastructure.
 
 These pages are not required to get started, but they explain *why* gd-tools
 works the way it does.
