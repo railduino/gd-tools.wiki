@@ -1,0 +1,141 @@
+# Your first production server
+
+This page describes the initial preparation for managing your first production
+server with gd-tools.
+
+Before any setup or deployment commands are executed, gd-tools assumes a common
+root directory that holds all server-specific configuration and state.
+
+---
+
+## The server root directory
+
+All servers managed by gd-tools live under a single directory on your
+development workstation.
+
+This directory is referred to as the *server root directory*.
+
+You are free to choose its location. A common choice is:
+
+    /home/gd-servers
+
+or, on macOS:
+
+    ~/gd-servers
+
+The exact path is not important. What matters is that this directory forms the
+top-level context for all gd-tools server operations.
+
+---
+
+## Hosts and directory structure
+
+Each production server is represented by its own subdirectory within the server
+root directory.
+
+These subdirectories are referred to as *hosts*.
+
+A typical layout looks like this:
+
+    /home/gd-servers/
+      ├─ host-a/
+      ├─ host-b/
+      └─ host-c/
+
+Most `gdt` commands are executed **from within a specific host directory** and
+operate on exactly one production server at a time.
+
+Some commands, however, are designed to operate across hosts or initialize new
+hosts and are therefore executed from the **server root directory** itself.
+
+The required working directory depends on the command and is documented where
+relevant.
+
+---
+
+## Why a single root directory
+
+The server root directory serves several purposes:
+
+- It groups all managed production servers in one place
+- It provides a stable context for gd-tools commands
+- It defines the scope for host-specific and cross-host operations
+- It contains all declarative configuration, generated artifacts, and secrets
+
+By explicitly separating the root directory from individual host directories,
+gd-tools avoids implicit global state while still allowing coordinated
+operations.
+
+---
+
+## Backup and version control
+
+The server root directory **must be backed up**.
+
+It contains:
+
+- Declarative configuration
+- Generated artifacts
+- **Secrets and credentials required for provisioning and deployment**
+- Host-specific state required for reproducible systems
+
+For this reason, the server root directory **must be stored in a private
+repository**.
+
+A common and recommended approach is to use a **private Git repository**, for
+example on GitHub. This provides:
+
+- Version history of configuration and secret changes
+- Reviewability of modifications
+- An off-site backup independent of the production servers
+
+Access to this repository must be strictly limited, as it represents the
+authoritative source of truth for your infrastructure.
+
+---
+
+## Creating the server root directory
+
+Create the directory on your development workstation:
+
+    mkdir -p /home/gd-servers
+    cd /home/gd-servers
+
+From this point on, this directory becomes the root context for managing
+production servers with gd-tools.
+
+---
+
+## Setting up your first host
+
+With the server root directory in place, you can now initialize your first
+production server.
+
+This is done using the `gdt setup` command.
+
+The setup process creates a new host subdirectory and populates it with the
+initial configuration and structure. It does not modify the production server
+yet.
+
+Refer to the documentation of `gdt setup` for details about required parameters
+and supported options.
+
+---
+
+## Important notes
+
+- Most `gdt` commands are executed from within a host directory
+- Some commands are intentionally executed from the server root directory
+- Always verify the expected working directory before running a command
+- Keep the entire server root directory under regular, secure backup
+
+The server root directory is the authoritative source of truth for all managed
+production servers.
+
+---
+
+## Next steps
+
+- Continue with **Setup** to initialize a host definition
+- Learn about **Core Concepts** to understand how gd-tools models state
+- Proceed to **Workflow** to see how setup, deploy, and update fit together
