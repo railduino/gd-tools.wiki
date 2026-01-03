@@ -39,10 +39,10 @@ bootstrap model.
 For deeper insight into the rationale and design philosophy behind gd-tools,
 the following pages provide additional context:
 
-- **Design Goals**
+- **[Design Goals](90-Design-Goals)**
   The guiding principles behind gd-tools and the trade-offs it makes.
 
-- **Non-Goals**
+- **[Non-Goals](91-Non-Goals)**
   What gd-tools explicitly does *not* try to solve.
 
 - **Core Concepts**
@@ -61,8 +61,8 @@ works the way it does.
 gd-tools is opinionated and optimized around a well-defined reference setup:
 
 - **Reference Environment: Hetzner**  
-  Assumptions and integrations based on Hetzner Cloud, DNS API, and Storage Box
-  backups.
+  Assumptions and integrations based on Hetzner Cloud Servers, Cloud DNS API,
+  and Storage Box backups.
 
 Other environments can be supported, but Hetzner serves as the primary baseline.
 
