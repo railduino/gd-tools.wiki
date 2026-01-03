@@ -26,7 +26,41 @@ If the name feels slightly understated, that is by design.
 
 ---
 
+## Platform scope
+
+At the moment, gd-tools targets production systems based on the
+**Debian / Ubuntu** ecosystem.
+
+On the production host, gd-tools assumes:
+
+- `apt` / `apt-get` for package management
+- Debian-style filesystem layout and conventions
+- systemd as the service manager
+
+Other Linux distributions (such as Red Hat, Fedora, SUSE, or Alpine)
+are not currently supported on the production side.
+
+---
+
+### Development workstation
+
+The development workstation is less constrained.
+
+`gdt` can be used on:
+
+- Linux
+- macOS
+- Windows (via WSL2)
+
+All modeling, configuration, and decision-making happens on the
+development workstation. Platform-specific assumptions apply primarily
+to the production agent.
+
+---
+
 ## Start here
+
+With the groundwork out of the way, this is where to start:
 
 - **[Installation & Bootstrap](01-Installation-&-Bootstrap)**  
   Install gd-tools on your development workstation and
