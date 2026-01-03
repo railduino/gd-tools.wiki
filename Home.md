@@ -28,7 +28,7 @@ If the name feels slightly understated, that is by design.
 
 ## Platform scope
 
-At the moment, gd-tools targets production systems based on the
+At the moment, gd-tools targets production systems are based on the
 **Debian / Ubuntu** ecosystem.
 
 On the production host, gd-tools assumes:
@@ -42,7 +42,7 @@ are not currently supported on the production side.
 
 ---
 
-### Development workstation
+## Development workstation
 
 The development workstation is less constrained.
 
