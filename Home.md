@@ -54,7 +54,7 @@ the following pages provide additional context:
 - **[Non-Goals](91-Non-Goals)**
   What gd-tools explicitly does *not* try to solve.
 
-- **[Core Concepts](91-Core-Concepts)**
+- **[Core Concepts](92-Core-Concepts)**
   Key ideas such as Dev vs Prod, generated artifacts, and idempotency.
 
 These pages are not required to get started, but they explain *why* gd-tools
@@ -66,7 +66,7 @@ works the way it does.
 
 gd-tools is opinionated and optimized around a well-defined reference setup:
 
-- **Reference Environment: Hetzner**  
+- **[Reference Environment: Hetzner](93-Reference-Environment:-Hetzner)**  
   Assumptions and integrations based on Hetzner Cloud Servers, Cloud DNS API,
   and Storage Box backups.
 
