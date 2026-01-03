@@ -4,7 +4,7 @@ This wiki is the primary source of documentation for **gd-tools** — a pragmati
 Go toolchain for building, provisioning, and operating self-hosted
 infrastructure.
 
-If you are new to gd-tools, start here.
+If you are new to gd-tools, this is where to begin.
 
 ---
 
