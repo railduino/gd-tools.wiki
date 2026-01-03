@@ -112,6 +112,47 @@ state handling are managed at the configuration and artifact level.
 
 ---
 
+## Environment variable: `GD_TOOLS_BASE`
+
+After manually creating the server root directory, the environment variable
+`GD_TOOLS_BASE` must be set to point to this directory.
+
+This variable defines the authoritative base path for all gd-tools operations
+and is used as a safety mechanism to avoid accidental execution in the wrong
+location.
+
+Example:
+
+    export GD_TOOLS_BASE=/home/gd-servers
+
+It is recommended to set this variable permanently, for example in your shell
+profile.
+
+gd-tools commands that operate on multiple hosts or initialize new hosts verify
+that `GD_TOOLS_BASE` is set and points to a valid directory before proceeding.
+
+---
+
+## Command-level safety checks
+
+In addition to the global base directory check, host-specific commands apply
+their own safeguards.
+
+Commands that operate on a single production server require the presence of a
+host-specific configuration file (currently `config.json`) in the current
+working directory.
+
+This ensures that:
+
+- Host-specific commands are executed from the correct directory
+- Accidental execution in unrelated paths is prevented
+- Each command has an explicit and verifiable context
+
+Together, the `GD_TOOLS_BASE` environment variable and host-level configuration
+checks form the basic safety model for gd-tools execution.
+
+---
+
 ## Next steps
 
 Continue with **[Your first production server](02-Your-first-production-server)**  
