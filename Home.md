@@ -38,7 +38,7 @@ If the name feels slightly understated, that is by design.
 - **[Typical Workflow](03-Typical-Workflow)**  
   The typical lifecycle from setup to deployment.
 
-- **[Regular Maintenance](04-Regular-Maintenance)**
+- **[Regular Maintenance](04-Regular-Maintenance)**  
   The regular care and feeding of your infrastructure.
 
 ---
