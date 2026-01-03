@@ -1,0 +1,119 @@
+# Installation & Bootstrap
+
+This page describes how to install gd-tools on a target system and how the
+initial bootstrap works.
+
+In this context, the *target system* refers to your **development workstation**,
+not the production servers. gd-tools is installed and operated from the
+development environment, while production systems are provisioned and managed
+remotely.
+
+gd-tools is distributed as prebuilt, static binaries. No runtime dependencies,
+package managers, or language toolchains are required on the target system.
+
+---
+
+## Supported platforms
+
+gd-tools provides binaries for the following platforms:
+
+- Linux (amd64, arm64)
+- macOS (amd64, arm64)
+
+Other Unix-like systems may work but are not officially supported.
+
+---
+
+## Download and installation
+
+All releases are published on GitHub:
+
+https://github.com/railduino/gd-tools/releases
+
+Please set the `VER` environment variable in the examples below to the **latest
+released version**, as noted in the *Releases* sidebar of the GitHub repository.
+
+Choose the archive matching your operating system and CPU architecture.
+
+### Example: Linux (amd64)
+
+    VER=v0.1.0
+    FILE=gd-tools_${VER#v}_linux_amd64.tar.gz
+
+    curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
+    tar -xzf "$FILE"
+
+    sudo install -m 0755 gdt gd-tools gd-occ gd-wp-cli /usr/local/bin/
+
+### Example: Linux (arm64)
+
+    VER=v0.1.0
+    FILE=gd-tools_${VER#v}_linux_arm64.tar.gz
+
+    curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
+    tar -xzf "$FILE"
+
+    sudo install -m 0755 gdt gd-tools gd-occ gd-wp-cli /usr/local/bin/
+
+### Example: macOS (Apple Silicon)
+
+    VER=v0.1.0
+    FILE=gd-tools_${VER#v}_darwin_arm64.tar.gz
+
+    curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
+    tar -xzf "$FILE"
+
+    sudo install -m 0755 gdt gd-tools gd-occ gd-wp-cli /usr/local/bin/
+
+---
+
+## Verify installation
+
+After installation, the binaries should be available in your PATH:
+
+    which gd-tools gdt gd-occ gd-wp-cli
+
+Basic sanity checks:
+
+    gdt --help
+
+---
+
+## The bootstrap model
+
+The installed binaries are only the entry point.
+
+gd-tools does not rely on preinstalled configuration, templates, or runtime
+state. Instead, the system bootstraps itself from declarative configuration and
+generated artifacts.
+
+Key properties of the bootstrap process:
+
+- No manual editing of deployed files
+- No mutable configuration drift
+- No implicit state on the target system
+- All changes are reproducible and reviewable
+
+Once installed, gd-tools derives all further system state from its configuration
+model and regenerates artifacts as needed.
+
+---
+
+## Updates
+
+Updating gd-tools follows the same process as installation:
+
+1. Download a newer release archive
+2. Replace the binaries in `/usr/local/bin`
+3. Run the updated tools
+
+No migration steps are required for the binaries themselves. Compatibility and
+state handling are managed at the configuration and artifact level.
+
+---
+
+## Next steps
+
+- See **Design Goals** to understand the guiding principles behind gd-tools
+- Continue with **Core Concepts** to learn how configuration and state are modeled
+- Refer to **Workflow** for the typical setup → deploy → update lifecycle
