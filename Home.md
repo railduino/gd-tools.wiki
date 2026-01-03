@@ -8,6 +8,24 @@ If you are new to gd-tools, start here.
 
 ---
 
+## Why the name “gd-tools”?
+
+The name **gd-tools** is short for *Go Deployment Tools* — as you probably
+guessed.
+
+The abbreviation is intentional. gd-tools is meant to be concise, direct, and
+practical, much like the toolchain itself. It does not try to brand a grand
+framework or a platform, but a focused set of tools built in Go for deploying
+and operating systems in a controlled way.
+
+As a practical side effect, the command name `gdt` is currently unused on a
+standard Ubuntu system. This makes it short, unambiguous, and easy to type —
+without colliding with existing system tools.
+
+If the name feels slightly understated, that is by design.
+
+---
+
 ## Start here
 
 ➡️ **[Installation & Bootstrap](01-Installation-&-Bootstrap)**  
