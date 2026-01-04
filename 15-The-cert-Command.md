@@ -10,9 +10,9 @@ All ACME-related decisions are made elsewhere in the gd-tools workflow.
 
 ---
 
-### Scope
+## Scope
 
-The cert command is responsible for:
+The `cert` command is responsible for:
 
 - inspecting existing certificate files
 - managing certificate directories on disk
@@ -24,21 +24,20 @@ All operations are filesystem-based.
 
 ---
 
-Execution context
+## Execution context
 
-Most cert subcommands are host-local.
-
+Most `cert` subcommands are host-local.
 They must be executed from within a host directory,
 identified by the presence of a config.json file.
 
-The list subcommand is an exception and may also be executed
+The `list` subcommand is an exception and may also be executed
 from the gd-tools base directory to scan multiple hosts.
 
 ---
 
-Safety model
+## Safety model
 
-The cert command follows a defensive safety model:
+The `cert` command follows a defensive safety model:
 
 - no ACME interaction
 - no implicit renewals
@@ -50,9 +49,9 @@ This ensures predictable and recoverable certificate handling.
 
 ---
 
-cert list
+## cert list
 
-gdt cert list
+`gdt cert list`
 
 Lists certificates found below the current directory.
 
@@ -63,23 +62,22 @@ This command is read-only.
 
 ---
 
-cert archive
+## cert archive
 
-gdt cert archive <domain>
+`gdt cert archive <domain>`
 
 Moves the active certificate directory for a domain
 into an archive location:
 
 acme-certs-archive/<domain>-<timestamp>/
 
-This operation is host-local, reversible,
-and does not interact with ACME.
+This operation is host-local, reversible, and does not interact with ACME.
 
 ---
 
-cert restore
+## cert restore
 
-gdt cert restore <domain>
+`gdt cert restore <domain>`
 
 Restores the latest archived certificate for a domain
 back into the active certificate directory.
@@ -89,9 +87,9 @@ already exists.
 
 ---
 
-cert cleanup
+## cert cleanup
 
-gdt cert cleanup
+`gdt cert cleanup`
 
 Removes obsolete certificate archives.
 
@@ -102,9 +100,9 @@ Active certificates are never affected.
 
 ---
 
-cert sync
+## cert sync
 
-gdt cert sync
+`gdt cert sync`
 
 Synchronizes active certificates from the host directory
 to the production system.
@@ -117,9 +115,9 @@ Certificates are synchronized to:
 
 ---
 
-What this command does not do
+## What this command does not do
 
-The cert command does not:
+The `cert` command does not:
 
 - issue certificates
 - renew certificates
@@ -132,9 +130,9 @@ belong to the deploy phase.
 
 ---
 
-Summary
+## Summary
 
-The cert command provides explicit, reversible,
+The `cert` command provides explicit, reversible,
 filesystem-level management of certificate material.
 
 It is designed to be safe, predictable,
