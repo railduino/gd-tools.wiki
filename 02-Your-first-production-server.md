@@ -110,7 +110,8 @@ Create the directory on your development workstation:
     cd /home/gd-servers
 
 From this point on, this directory becomes the root context for managing
-production servers with gd-tools.
+production servers with gd-tools. Olease do not forget to also set the
+GD_TOOLS_BASE environment variable, ideally in your shell profile.
 
 ---
 
@@ -125,8 +126,22 @@ The setup process creates a new host subdirectory and populates it with the
 initial configuration and structure. It does not modify the production server
 yet.
 
-Refer to the documentation of `gdt setup` for details about required parameters
-and supported options.
+Before running `gdt setup`, it is important to understand that gd-tools makes a
+number of deliberate assumptions about the role and baseline capabilities of a
+production server.
+
+At its core, a gd-tools managed host is expected to be a general-purpose web and
+mail server. This includes a classic LAMP-style web stack, complemented by a
+mail subsystem (Postfix, Dovecot, and a webmail frontend) and a backup strategy
+based on Borg.
+
+These components are not optional add-ons but form the foundational service
+layer that gd-tools builds upon. The setup process assumes that this baseline
+is desired and models the server accordingly.
+
+The exact scope, configuration, and integration of these components are defined
+in more detail during `gdt setup` and in the corresponding command
+documentation.
 
 ---
 
