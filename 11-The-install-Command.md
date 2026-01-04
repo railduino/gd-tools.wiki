@@ -52,10 +52,15 @@ This creates a clear trust boundary between development and production.
 The following example shows a typical install run for a host named
 demo.example.com.
 
+```bash
 [run] ssh root@demo.example.com "install -o root -g root -m 0700 -d /etc/gd-tools"
+[run] run 'rsync -avzq --chown=root:root --chmod=0600 CA/server.crt CA/server.key CA/ca.crt root@demo.example.com:/etc/gd-tools'
+[run] run 'rsync -avzq --chown=root:root --chmod=0500 /usr/local/bin/gd-tools root@demo.example.com:/usr/local/bin/gd-tools'
+[run] run 'rsync -avzq --chown=root:root --chmod=0644 gd-tools.service root@demo.example.com:/etc/systemd/system/gd-tools.service'
+```
 
-Creates a dedicated configuration directory on the production host. Access is
-restricted to root.
+This creates a dedicated configuration directory on the production host.
+Access is restricted to root.
 
 ---
 
@@ -87,7 +92,7 @@ At this point, the production host is ready to be managed by gd-tools.
 
 ---
 
-Mutual TLS (mTLS)
+## Mutual TLS (mTLS)
 
 Communication between the development system and the production host is secured
 using mutual TLS.
@@ -103,7 +108,7 @@ operations.
 
 ---
 
-What install does not do
+## What install does not do
 
 The install command intentionally does not:
 
@@ -116,7 +121,7 @@ Those steps are handled later by deploy and update commands.
 
 ---
 
-Summary
+## Summary
 
 The install command establishes a secure, minimal, and reproducible management
 interface on the production host.
