@@ -27,6 +27,13 @@ or, on macOS:
 The exact path is not important. What matters is that this directory forms the
 top-level context for all gd-tools server operations.
 
+To make this context explicit and to prevent accidental execution in the wrong
+location, the environment variable `GD_TOOLS_BASE` must be set to this directory.
+
+gd-tools uses this variable as a safety guard. Commands that operate across
+multiple servers verify that `GD_TOOLS_BASE` is defined and that the current
+working directory is located within this base path before proceeding.
+
 ---
 
 ## Hosts and directory structure
