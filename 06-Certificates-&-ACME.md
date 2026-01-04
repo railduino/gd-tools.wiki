@@ -20,8 +20,19 @@ ACME defines *how* certificates are obtained. It does not define *where* or
 The most widely known ACME-based CA is **Let’s Encrypt**, which provides free and
 automated TLS certificates and is commonly used in modern hosting environments.
 
-gd-tools currently builds on **Let’s Encrypt** as its Certificate Authority and
-uses the **[Lego](https://github.com/go-acme/lego)** ACME client library for certificate issuance and renewal.
+gd-tools builds on **Let’s Encrypt** as its Certificate Authority and
+uses the [Lego](https://github.com/go-acme/lego) ACME client library
+for certificate issuance and renewal.
+
+gd-tools uses DNS-01 challenges for certificate issuance.
+Using DNS-based validation decouples certificate management from the runtime
+state of production services and avoids dependencies on temporary HTTP
+endpoints. This is particularly useful for hosts with multiple services, custom
+routing, or restricted inbound access.
+
+DNS-01 also allows certificates to be issued and renewed independently of the
+availability of the production server itself.
+
 ---
 
 ## Certificate handling philosophy in gd-tools
