@@ -1,4 +1,4 @@
-# Setup
+# The setup Command
 
 This page describes the `gdt setup` command.
 
