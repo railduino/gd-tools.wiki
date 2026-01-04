@@ -165,12 +165,11 @@ production hosts with gd-tools.
 
 The following topics provide additional background and conceptual depth:
 
-- **Design Goals**  
-  The guiding principles and trade-offs behind gd-tools.
-
-- **Core Concepts**  
-  Dev vs Prod, generated artifacts, idempotency, and state modeling.
-
-- **Workflow**  
+- **[Workflow](03-Typical-Workflow)**  
   How setup, deploy, and update fit together over time.
 
+- **[Design Goals](90-Design-Goals)**  
+  The guiding principles and trade-offs behind gd-tools.
+
+- **[Core Concepts](92-Core-Concepts)**  
+  Dev vs Prod, generated artifacts, idempotency, and state modeling.
