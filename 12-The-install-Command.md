@@ -1,4 +1,4 @@
-# Install
+# The install Command
 
 This page documents the install command.
 
