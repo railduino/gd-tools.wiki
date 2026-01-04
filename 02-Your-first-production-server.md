@@ -125,10 +125,10 @@ and regional settings that apply across all managed servers.
 
 ## Setting up your first host
 
-With the server root directory in place, you can now initialize your first
-production server.
+With the server root directory in place and filled, you can now initialize
+your first production server.
 
-This is done using the `gdt setup` command.
+This is done using the **[gdt setup](11-The-setup-Command)** command.
 
 The setup process creates a new host subdirectory and populates it with the
 initial configuration and structure. It does not modify the production server
