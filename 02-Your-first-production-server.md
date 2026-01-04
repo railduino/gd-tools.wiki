@@ -167,6 +167,6 @@ production servers.
 
 ## Next steps
 
-- Continue with **[Setup](10-The-setup-Command)** to initialize a host definition
+- Continue with **[The setup Command](11-The-setup-Command)** to initialize a host definition
 - Proceed to **[Workflow](03-Typical-Workflow)** to see how setup, install, and deploy fit together
 - Learn about **[Core Concepts](90-Core-Concepts)** to understand how gd-tools models state
