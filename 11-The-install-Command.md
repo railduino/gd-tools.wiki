@@ -107,8 +107,8 @@ Installs the gd-tools binary on the production host. This binary acts as the
 remote execution endpoint and does not include the full development CLI.
 
 Please note that the agent is running with root privileges since it needs to
-control the entire host. But even if the production system is compromides,
-this agent can do no harm because it executes solely commands received over mTLS.
+control the entire host. But even if the production system is compromised,
+this agent can do no harm because it only executes commands received over mTLS.
 
 ---
 
@@ -131,22 +131,8 @@ Installs a systemd service definition for gd-tools.
 Reloads systemd configuration, enables the gd-tools service, and starts it.
 
 At this point, the production host is ready to be managed by gd-tools.
-Please note that nothing on the production
----
-
-## Mutual TLS (mTLS)
-
-Communication between the development system and the production host is secured
-using mutual TLS.
-
-Both sides authenticate each other using certificates. This ensures that:
-
-- The production host only accepts connections from trusted development systems
-- The development system can verify the identity of the production host
-- No shared secrets or passwords are required for ongoing management
-
-mTLS is established during the install phase and reused for all subsequent
-operations.
+No host configuration is performed yet, but the host is in a defined state now,
+running with the matching mTLS endpoint and the latest gd-tools agent.
 
 ---
 
@@ -159,7 +145,7 @@ The install command intentionally does not:
 - Install optional infrastructure components
 - Apply system-specific tuning
 
-Those steps are handled later by deploy and update commands.
+Those steps are handled later by deploy and account commands.
 
 ---
 
