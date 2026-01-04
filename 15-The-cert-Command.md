@@ -1,4 +1,4 @@
-# The cert Command
+# Cert
 
 This page documents the `cert` command in gd-tools.
 
@@ -10,7 +10,7 @@ All ACME-related decisions are made elsewhere in the gd-tools workflow.
 
 ---
 
-Scope
+### Scope
 
 The cert command is responsible for:
 
