@@ -18,7 +18,6 @@ ACME defines *how* certificates are obtained. It does not define *where* or
 
 The most widely known ACME-based CA is **Let’s Encrypt**, which provides free and
 automated TLS certificates and is commonly used in modern hosting environments.
-
 gd-tools builds on **Let’s Encrypt** as its Certificate Authority and
 uses the [Lego](https://github.com/go-acme/lego) ACME client library
 for certificate issuance and renewal.
