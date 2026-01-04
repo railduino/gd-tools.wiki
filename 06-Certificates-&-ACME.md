@@ -13,7 +13,6 @@ responsibility boundaries, and operational consequences.
 ACME stands for **Automatic Certificate Management Environment**.
 It is a standardized protocol used to request, renew, and revoke TLS
 certificates from a Certificate Authority (CA).
-
 ACME defines *how* certificates are obtained. It does not define *where* or
 *under which conditions* certificate requests should happen.
 
