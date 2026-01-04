@@ -2,17 +2,18 @@
 
 This page documents the `basics` command.
 
-The purpose of `basics` is to create or update the global gd-tools baseline
+The purpose of `gdt basics` is to create or update the global gd-tools baseline
 configuration stored in the gd-tools base directory.
 
 It is typically one of the first commands you run after creating your
-server root directory and setting `GD_TOOLS_BASE`.
+server root directory and setting `GD_TOOLS_BASE`. In most cases,
+it will be executed only once.
 
 ---
 
 ## Purpose
 
-`basics` manages a small set of global defaults that are reused across hosts and
+`gdt basics` manages a small set of global defaults that are reused across hosts and
 services. These values are not host-specific.
 
 Typical examples include:
@@ -21,13 +22,13 @@ Typical examples include:
 - Sysadmin contact email (used for support references)
 - Help URL (for user-facing systems such as webmail)
 - Timezone, language, and region defaults
-- A regular DNS TTL default used by gd-tools when generating DNS-related data
+- A DNS TTL default used by gd-tools when generating DNS-related data
 
 ---
 
 ## Execution context
 
-The `basics` command must be executed from within the gd-tools base directory
+The `gdt basics` command must be executed from within the gd-tools base directory
 context.
 
 It requires `GD_TOOLS_BASE` to be set and will refuse to run outside this base
@@ -37,7 +38,7 @@ path.
 
 ## State file
 
-`basics` reads and writes a JSON file in the base directory named `basics.json`
+`gdt basics` reads and writes a JSON file in the base directory named `basics.json`
 
 If the file does not exist yet, gd-tools generates sensible defaults based on
 local system information.
@@ -48,7 +49,7 @@ local system information.
 
 When `basics.json` does not exist, the command initializes values as follows:
 
-- Company: a built-in default (My Company)
+- Company: a built-in default ("My Company")
 - Sysadmin: derived from the local system, based on Git credentials, if available
 - Help URL: defaults to `mailto:<sysadmin>`
 - Timezone: derived from the local system (the development machine)
