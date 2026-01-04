@@ -14,6 +14,7 @@ All servers managed by gd-tools live under a single directory on your
 development workstation.
 
 This directory is referred to as the *server root directory*.
+It has to be created manually, gd-tools does not create it for you.
 
 You are free to choose its location. A common choice is:
 
@@ -136,6 +137,6 @@ production servers.
 
 ## Next steps
 
-- Continue with **Setup** to initialize a host definition
+- Continue with **[Setup](10-The-setup-Command)** to initialize a host definition
+- Proceed to **[Workflow](03-Typical-Workflow)** to see how setup, install, and deploy fit together
 - Learn about **Core Concepts** to understand how gd-tools models state
-- Proceed to **Workflow** to see how setup, deploy, and update fit together
