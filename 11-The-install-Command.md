@@ -49,15 +49,17 @@ This creates a clear trust boundary between development and production.
 
 ## Example run
 
-The following example shows a typical install run for a host named
+The following example shows the output a typical install run for a host named
 demo.example.com.
 
 ```bash
+user@system:~/gd-servers/demo.example.com$ gdt install
 [run] ssh root@demo.example.com "install -o root -g root -m 0700 -d /etc/gd-tools"
 [run] run 'rsync -avzq --chown=root:root --chmod=0600 CA/server.crt CA/server.key CA/ca.crt root@demo.example.com:/etc/gd-tools'
 [run] run 'rsync -avzq --chown=root:root --chmod=0500 /usr/local/bin/gd-tools root@demo.example.com:/usr/local/bin/gd-tools'
 [run] run 'rsync -avzq --chown=root:root --chmod=0644 gd-tools.service root@demo.example.com:/etc/systemd/system/gd-tools.service'
 ```
+
 
 This creates a dedicated configuration directory on the production host.
 Access is restricted to root.
