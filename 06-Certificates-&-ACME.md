@@ -11,16 +11,17 @@ responsibility boundaries, and operational consequences.
 ## What is ACME?
 
 ACME stands for **Automatic Certificate Management Environment**.
-
 It is a standardized protocol used to request, renew, and revoke TLS
 certificates from a Certificate Authority (CA).
-
-The most widely known ACME-based CA is **Let’s Encrypt**, which provides free and
-automated TLS certificates and is commonly used in modern hosting environments.
 
 ACME defines *how* certificates are obtained. It does not define *where* or
 *under which conditions* certificate requests should happen.
 
+The most widely known ACME-based CA is **Let’s Encrypt**, which provides free and
+automated TLS certificates and is commonly used in modern hosting environments.
+
+gd-tools currently builds on **Let’s Encrypt** as its Certificate Authority and
+uses the **[Lego](https://github.com/go-acme/lego)** ACME client library for certificate issuance and renewal.
 ---
 
 ## Certificate handling philosophy in gd-tools
