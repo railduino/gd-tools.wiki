@@ -110,8 +110,8 @@ Create the directory on your development workstation:
     cd /home/gd-servers
 
 From this point on, this directory becomes the root context for managing
-production servers with gd-tools. Olease do not forget to also set the
-GD_TOOLS_BASE environment variable, ideally in your shell profile.
+production servers with gd-tools. Please do not forget to also set the
+`GD_TOOLS_BASE` environment variable, ideally in your shell profile.
 
 ---
 
