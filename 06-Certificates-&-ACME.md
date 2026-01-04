@@ -1,7 +1,7 @@
 # Certificates & ACME
 
-This page describes how TLS certificates are handled in gd-tools at a conceptual
-level.
+This page describes how TLS certificates for production hosts
+are handled in gd-tools at a conceptual level.
 
 It intentionally avoids command-level details and focuses on architecture,
 responsibility boundaries, and operational consequences.
