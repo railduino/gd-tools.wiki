@@ -60,38 +60,78 @@ user@system:~/gd-servers/demo.example.com$ gdt install
 [run] run 'rsync -avzq --chown=root:root --chmod=0644 gd-tools.service root@demo.example.com:/etc/systemd/system/gd-tools.service'
 ```
 
-
-This creates a dedicated configuration directory on the production host.
-Access is restricted to root.
+Below is a line-by-line explanation of the example above.
 
 ---
 
+### Create the mTLS context
+
+```bash
+[run] ssh root@demo.example.com "install -o root -g root -m 0700 -d /etc/gd-tools"
+```
+
+This creates a dedicated directory on the production host
+for the mTLS context. Access is restricted to root.
+
+---
+
+### Copy the mTLS certificate files 
+
+```bash
 [run] run 'rsync -avzq --chown=root:root --chmod=0600 CA/server.crt CA/server.key CA/ca.crt root@demo.example.com:/etc/gd-tools'
+```
 
 Transfers the certificate authority and server credentials used for mutual TLS.
 These files are installed with strict permissions.
 
+```bash
+root@demo:~# ls -l /etc/gd-tools/
+total 12
+-rw------- 1 root root 1099 Aug  7 06:05 ca.crt
+-rw------- 1 root root 1119 Aug  7 06:05 server.crt
+-rw------- 1 root root 1704 Aug  7 06:05 server.key
+```
+
+For an explanation of the mTLS communication, refer to
+[Communication between Development and Production](05-Communication-between-Development-and-Production)
+
 ---
 
+### Copy the gd-tools agent binary
+
+```bash
 [run] run 'rsync -avzq --chown=root:root --chmod=0500 /usr/local/bin/gd-tools root@demo.example.com:/usr/local/bin/gd-tools'
+```
 
 Installs the gd-tools binary on the production host. This binary acts as the
 remote execution endpoint and does not include the full development CLI.
 
+Please note that the agent is running with root privileges since it needs to
+control the entire host. But even if the production system is compromides,
+this agent can do no harm because it executes solely commands received over mTLS.
+
 ---
 
+### Copy the systemd runtime configuration
+
+```bash
 [run] run 'rsync -avzq --chown=root:root --chmod=0644 gd-tools.service root@demo.example.com:/etc/systemd/system/gd-tools.service'
+```
 
 Installs a systemd service definition for gd-tools.
 
 ---
 
+### Final step: start the gd-tools agent
+
+```bash
 [run] ssh root@demo.example.com "systemctl daemon-reexec && systemctl daemon-reload && systemctl enable gd-tools && systemctl restart gd-tools"
+```
 
 Reloads systemd configuration, enables the gd-tools service, and starts it.
 
 At this point, the production host is ready to be managed by gd-tools.
-
+Please note that nothing on the production
 ---
 
 ## Mutual TLS (mTLS)
