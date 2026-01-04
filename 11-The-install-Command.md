@@ -49,8 +49,7 @@ This creates a clear trust boundary between development and production.
 
 ## Example run
 
-The following example shows the output a typical install run for a host named
-demo.example.com.
+The following example shows the output of a typical install run for a host named `demo.example.com`.
 
 ```bash
 user@system:~/gd-servers/demo.example.com$ gdt install
@@ -70,8 +69,7 @@ Below is a line-by-line explanation of the example above.
 [run] ssh root@demo.example.com "install -o root -g root -m 0700 -d /etc/gd-tools"
 ```
 
-This creates a dedicated directory on the production host
-for the mTLS context. Access is restricted to root.
+This creates a dedicated directory on the production host to store the mTLS context.
 
 ---
 
@@ -81,7 +79,7 @@ for the mTLS context. Access is restricted to root.
 [run] run 'rsync -avzq --chown=root:root --chmod=0600 CA/server.crt CA/server.key CA/ca.crt root@demo.example.com:/etc/gd-tools'
 ```
 
-Transfers the certificate authority and server credentials used for mutual TLS.
+This transfers the certificate authority and server credentials used for mutual TLS.
 These files are installed with strict permissions.
 
 ```bash
@@ -92,7 +90,7 @@ total 12
 -rw------- 1 root root 1704 Aug  7 06:05 server.key
 ```
 
-For an explanation of the mTLS communication, refer to
+For an explanation of the mTLS communication model, refer to
 [Communication between Development and Production](05-Communication-between-Development-and-Production)
 
 ---
@@ -106,9 +104,9 @@ For an explanation of the mTLS communication, refer to
 Installs the gd-tools binary on the production host. This binary acts as the
 remote execution endpoint and does not include the full development CLI.
 
-Please note that the agent is running with root privileges since it needs to
-control the entire host. But even if the production system is compromised,
-this agent can do no harm because it only executes commands received over mTLS.
+The agent runs with root privileges, as it needs to control the entire host.
+Even if the production system were compromised, the agent cannot be abused,
+as it only executes commands received over authenticated mTLS connections.
 
 ---
 
@@ -131,8 +129,9 @@ Installs a systemd service definition for gd-tools.
 Reloads systemd configuration, enables the gd-tools service, and starts it.
 
 At this point, the production host is ready to be managed by gd-tools.
-No host configuration is performed yet, but the host is in a defined state now,
-running with the matching mTLS endpoint and the latest gd-tools agent.
+No host configuration is performed at this stage.
+However, the host is now in a defined and ready state,
+running the gd-tools agent with a matching mTLS endpoint.
 
 ---
 
@@ -143,9 +142,9 @@ The install command intentionally does not:
 - Deploy application services
 - Modify runtime configuration beyond the gd-tools service
 - Install optional infrastructure components
-- Apply system-specific tuning
+- Apply system-specific system tuning
 
-Those steps are handled later by deploy and account commands.
+These steps are handled later by the `deploy` and `account` commands.
 
 ---
 
