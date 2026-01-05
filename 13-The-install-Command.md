@@ -108,7 +108,7 @@ For an explanation of the mTLS communication model, refer to
 ```
 
 Installs the gd-tools binary on the production host. This binary acts as the
-remote execution endpoint (teh **agent**) and does not include the full development CLI.
+remote execution endpoint (the **agent**) and does not include the full development CLI.
 
 The agent runs with root privileges, as it needs to control the entire host.
 Even if the production system were compromised, the agent cannot be abused,
