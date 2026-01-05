@@ -2,11 +2,20 @@
 
 This page describes the `gdt setup` command.
 
-The setup command initializes a new production server (*host*) and creates the
-initial configuration and directory structure on the development workstation.
+Before going into details, it is useful to place `gdt setup` in the overall
+gd-tools workflow.
 
-Setup is a modeling step. It prepares everything required for deployment, but it
-does not modify the production server itself.
+Some commands are typically executed only once on a development workstation,
+such as `gdt basics` and `gdt bash`. They establish a global baseline and local
+convenience features.
+
+The `gdt setup` command is usually executed once per production host. It creates
+the initial host model and directory structure but does not yet modify the
+production system. Setup is a modeling step.
+
+Subsequent changes and updates are then applied incrementally using commands
+such as `gdt deploy` and `gdt account`, which will be run repeatedly over the
+lifetime of a host.
 
 ---
 
