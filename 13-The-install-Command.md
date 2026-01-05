@@ -11,7 +11,6 @@ production server.
 While `gdt setup` is executed exactly once per production host, and `gdt deploy`
 is run whenever the host configuration is updated, `gdt install` is executed
 whenever gd-tools itself is updated.
-
 This typically happens when new functionality is added, bugs are fixed, or when
 the communication channel between development and production needs to be
 re-established.
