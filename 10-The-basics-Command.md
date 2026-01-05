@@ -1,6 +1,6 @@
 # The `basics` Command
 
-This page documents the `basics` command.
+This page documents the `gdt basics` command.
 
 The purpose of `gdt basics` is to create or update the global gd-tools baseline
 configuration stored in the gd-tools base directory.
@@ -113,15 +113,15 @@ gdt basics --reg-ttl 3600
 
 ## Notes
 
-- `basics` does not touch production systems.
-- `basics` does not create hosts or modify host directories.
-- `basics` only manages the global baseline file in the gd-tools base directory.
+- `gdt basics` does not touch production systems.
+- `gdt basics` does not create hosts or modify host directories.
+- `gdt basics` only manages the global baseline file in the gd-tools base directory.
 
 ---
 
 ## Summary
 
-The `basics` command defines global defaults for gd-tools in a single JSON file
+The `gdt basics` command defines global defaults for gd-tools in a single JSON file
 inside the gd-tools base directory.
 
 It is safe to run repeatedly and serves as the foundation for consistent and
