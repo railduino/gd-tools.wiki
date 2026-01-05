@@ -146,41 +146,28 @@ This URL may be exposed in generated services or user-facing pages.
 
 ---
 
-## DNS provider configuration (upcoming)
+## DNS management
 
-The following options are planned and will be added once the corresponding
-provider integrations are finalized.
+DNS management is handled entirely on the development system.
 
-They are documented here to describe the intended setup model.
+gd-tools integrates the Hetzner Cloud API and the IONOS DNS API to manage DNS
+records as part of the modeled configuration. All DNS-related decisions and API
+interactions happen during development.
 
----
-
-### `--hetzner-dns <token>` *(upcoming)*
-
-Configure DNS management using the Hetzner DNS API.
-
-The provided token is stored securely and used to manage DNS records
-declaratively as part of deployment and maintenance workflows.
+API credentials are stored only on the development system and are never
+transferred to or required on production hosts.
 
 ---
 
-### `--ionos-dns <token>` *(upcoming)*
+### `--hetzner-dns <token>`
+
+Configure DNS management using the Hetzner Cloud DNS API.
+
+---
+
+### `--ionos-dns <token>`
 
 Configure DNS management using the IONOS DNS API.
-
-This option enables gd-tools to manage DNS records for environments hosted on
-IONOS infrastructure.
-
----
-
-## Idempotency and repetition
-
-Running `gdt setup` for an existing host is expected to be safe.
-
-If a host directory already exists, setup verifies and completes missing
-configuration rather than overwriting existing state.
-
-The exact behavior may evolve as the command stabilizes.
 
 ---
 
@@ -199,8 +186,6 @@ All changes to the production system happen during the deploy phase.
 
 ## Relation to other commands
 
-- **[Setup](10-The-setup-Command)** (this page) initializes the host model  
-- **[Deploy](11-The-deploy-Command)** applies the model to production  
+- **[Setup](12-The-setup-Command)** (this page) initializes the host model  
+- **[Deploy](13-The-deploy-Command)** applies the model to production  
 - **[Regular Maintenance](04-Regular-Maintenance)** evolves and maintains the model over time
-
-Understanding `gdt setup` is the foundation for all further operations.
