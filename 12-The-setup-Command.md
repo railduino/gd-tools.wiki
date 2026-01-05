@@ -52,10 +52,12 @@ service identifiers.
 ## Execution context
 
 The `gdt setup` command is executed from the **server root directory**.
-
 It creates a new subdirectory for the specified host.
 
-Running `gdt setup` from an existing host directory is not supported.
+The setup command is intended to be executed only once per host to create the
+initial configuration and directory structure.
+If changes to the configuration created by setup are required at a later point,
+use the `gdt update` command instead.
 
 ---
 
