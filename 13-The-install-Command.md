@@ -5,6 +5,14 @@ This page documents the install command.
 The install command marks the first intentional and controlled contact between
 gd-tools and a production host.
 
+While `gdt setup` is executed exactly once per production host, and `gdt deploy`
+is run whenever the host configuration is updated, `gdt install` is executed
+whenever gd-tools itself is updated.
+
+This typically happens when new functionality is added, bugs are fixed, or when
+the communication channel between development and production needs to be
+re-established.
+
 Up to this point, all gd-tools operations run entirely on the development
 system. The install step is the first command that actively modifies a
 production server.
