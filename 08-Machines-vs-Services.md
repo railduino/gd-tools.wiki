@@ -83,12 +83,12 @@ Over time, requirements grow:
 - the operating system is reinstalled
 - services are migrated
 
-Suddenly, the picture looks more like this:
+Eventually, the picture looks more like this:
 
-host00.company.com  
-  +- wiki.example.com  
-  +- cloud.example.org  
-  +- blog.example.net  
+    host00.company.com
+      ├─ wiki.example.com
+      ├─ cloud.example.org
+      └─ blog.example.ne
 
 The machine is no longer “the wiki server”.
 It is just a machine.
