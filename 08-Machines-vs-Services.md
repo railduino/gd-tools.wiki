@@ -86,9 +86,9 @@ Over time, requirements grow:
 Suddenly, the picture looks more like this:
 
 host00.company.com
-  |- wiki.example.com
-  |- cloud.example.org
-  |- blog.example.net
+|-- wiki.example.com
+|-- cloud.example.org
+`-- blog.example.net
 
 The machine is no longer “the wiki server”.
 It is just a machine.
