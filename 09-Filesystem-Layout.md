@@ -24,9 +24,9 @@ If a file does not need to be backed up, it should not be stored as data.
 
 ## /etc — System Configuration (Minimal)
 
-gd-tools deliberately keeps `/etc` almost empty.
+gd-tools deliberately keeps `/etc` to a minimum.
 
-Only **mTLS-related material** is stored here:
+First, the **mTLS-related material** is stored here:
 
 - CA certificate
 - server certificate
@@ -36,7 +36,11 @@ Location:
 
 /etc/gd-tools/
 
-Nothing else is written to `/etc` by gd-tools.
+Apart from that, the only artifact that gd-tools itself creates, is:
+
+/etc/systemd/system/gd-tools.service
+
+This is required for the gd-tools agent to run and survive system reboots.
 
 Reasoning:
 - `/etc` is traditionally hand-edited
@@ -47,14 +51,12 @@ Reasoning:
 
 ## /usr/local/bin — Executables (Very Small Surface)
 
-gd-tools installs **exactly four binaries** into `/usr/local/bin`:
+gd-tools installs some binaries and scripts into `/usr/local/bin`:
 
-- gdt
-- gd-tools
-- gd-tools-agent
-- gd-borg (if enabled)
-
-No additional helper scripts are placed here.
+- gd-tools (the agent, must be present)
+- occ-<instance> (one `php occ` command per Nextcloud instance)
+- wp-<instance> (one `php wp-cli `aommand per WordPress instance)
+- bb.<task> (some BorgBackup commands mainly for backup control)
 
 Guarantee:
 - `gdt install` ensures all required binaries are present
