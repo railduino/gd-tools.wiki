@@ -123,11 +123,11 @@ and regional settings that apply across all managed servers.
 
 ---
 
-## The `downloads.json` file and lifecycle
+## The `downloads.json` file and its lifecycle
 
 gd-tools uses a downloads catalog file named `downloads.json` in the server root directory.
 At bootstrap time, `gdt basics` creates a default if the file does not exist yet.
-After that, `downloads.json` becomes a host-local artefact.
+After that, `downloads.json` becomes a host-local artifact.
 
 System software is managed through the operating system’s package manager or vendor repositories.
 Application software, however, is often distributed as archives that must be downloaded, verified, and unpacked manually.
@@ -146,7 +146,7 @@ To import a curated `downloads.json` into the current host directory, run:
 
 This makes the change explicit and keeps the host idempotent:
 - the host keeps its current downloads.json until you explicitly update it
-- upgrading gdt alone never changes pinned software versions
+- upgrading gdt itself never changes pinned software versions
 
 ---
 
