@@ -37,7 +37,7 @@ Choose the archive matching your operating system and CPU architecture.
 
 ### Example: Linux (amd64)
 
-    VER=v0.3.0
+    VER=v0.7.0
     FILE=gd-tools_${VER#v}_linux_amd64.tar.gz
 
     curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
@@ -47,7 +47,7 @@ Choose the archive matching your operating system and CPU architecture.
 
 ### Example: Linux (arm64)
 
-    VER=v0.3.0
+    VER=v0.7.0
     FILE=gd-tools_${VER#v}_linux_arm64.tar.gz
 
     curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
@@ -57,7 +57,7 @@ Choose the archive matching your operating system and CPU architecture.
 
 ### Example: macOS (Apple Silicon)
 
-    VER=v0.3.0
+    VER=v0.7.0
     FILE=gd-tools_${VER#v}_darwin_arm64.tar.gz
 
     curl -L -O "https://github.com/railduino/gd-tools/releases/download/$VER/$FILE"
